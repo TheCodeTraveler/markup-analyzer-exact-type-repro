@@ -2,6 +2,8 @@
 
 CommunityToolkit.Maui.Markup has two analyzer rules, `MCTM001` and `MCTM002`. They turn a typed binding that takes the wrong `BindingContext` type into a build error. With `BindingContext = new PersonViewModel()`, they don't report a getter that takes an interface `PersonViewModel` doesn't implement, unless the class is `sealed`. The app builds with no warnings, then throws `InvalidOperationException` when the page is created.
 
+Bug report: [CommunityToolkit/Maui.Markup#599](https://github.com/CommunityToolkit/Maui.Markup/issues/599)
+
 ## Run it
 
 ```shell
