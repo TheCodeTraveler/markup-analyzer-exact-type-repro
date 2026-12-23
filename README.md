@@ -8,7 +8,7 @@ CommunityToolkit.Maui.Markup has two analyzer rules, `MCTM001` and `MCTM002`. Th
 git clone --recurse-submodules https://github.com/TheCodeTraveler/markup-analyzer-exact-type-repro && cd markup-analyzer-exact-type-repro && ./verify.sh
 ```
 
-You need a .NET 11 SDK (11.0.1xx) and bash. On Windows, use Git Bash. You don't need a .NET MAUI workload, a device or an emulator.
+You need a .NET 11 SDK (11.0.1xx) and bash. On Windows, use Git Bash (not tested yet). You don't need a .NET MAUI workload, a device or an emulator.
 
 ## The mistake
 
@@ -50,7 +50,7 @@ Both projects compile the same page, [`Shared/PersonPage.cs`](Shared/PersonPage.
 
 ## The analyzer stays silent on purpose
 
-The analyzer stays silent on purpose when it can't prove the type. A false report would break the build of correct code. This is a missing check, not a wrong report.
+When it can't prove the type, it reports nothing, because a false report would break the build of correct code. So this is a missing check, not a wrong report.
 
 The analyzer [reports only a type that no object of the `BindingContext`'s type could be](https://github.com/CommunityToolkit/Maui.Markup/blob/211986b4d731f798389515c433184f1968e584e6/src/CommunityToolkit.Maui.Markup.Analyzers/TypedBindingContextTypeAnalyzer.cs#L96-L99). A subclass of `PersonViewModel` could implement `INamed`, so it stays silent. It doesn't use the fact that `new PersonViewModel()` makes exactly that class.
 
